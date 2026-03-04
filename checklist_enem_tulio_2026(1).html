@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Túlio — Checklist ENEM 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0b0e;--card:#13131a;--card2:#1a1a24;--border:#252530;
+  --text:#e2e2ee;--muted:#5c5c78;--soft:#9090aa;
+  --nat:#34d399;--mat:#60a5fa;--hum:#f472b6;--lin:#fb923c;
+  --de:#22c55e;--dm:#eab308;--dd:#f97316;--dv:#f43f5e;
+  --ib:#3f3f55;--im:#2563eb;--ia:#d97706;--ie:#dc2626;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);color:var(--text);font-family:'DM Mono',monospace;min-height:100vh;padding:2.5rem 1rem 6rem;}
+
+/* ── HEADER ── */
+header{text-align:center;margin-bottom:3rem;position:relative;}
+.header-name{font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);margin-bottom:0.6rem;}
+header h1{
+  font-family:'Fraunces',serif;font-size:clamp(1.9rem,5vw,3.4rem);
+  font-weight:700;letter-spacing:-0.03em;line-height:1;
+  background:linear-gradient(135deg,#e2e2ee 20%,#5c5c78 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.header-year{
+  display:inline-block;margin-top:0.5rem;
+  font-size:0.7rem;letter-spacing:0.18em;text-transform:uppercase;
+  color:transparent;background:linear-gradient(90deg,var(--nat),var(--mat),var(--hum),var(--lin));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.prog-wrap{max-width:480px;margin:1.6rem auto 0;background:var(--border);border-radius:999px;height:4px;overflow:hidden;}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--nat),var(--mat),var(--hum),var(--lin));border-radius:999px;transition:width .4s ease;width:0%;}
+.prog-lbl{text-align:center;font-size:0.66rem;color:var(--muted);margin-top:.55rem;}
+
+.legends{display:flex;justify-content:center;gap:.4rem 1.1rem;margin-top:1.1rem;flex-wrap:wrap;}
+.legend-sep{width:1px;height:13px;background:var(--border);align-self:center;}
+.li{display:flex;align-items:center;gap:.28rem;font-size:0.6rem;color:var(--muted);}
+.ld{width:7px;height:7px;border-radius:50%;flex-shrink:0;}
+.ls{width:7px;height:7px;border-radius:1px;flex-shrink:0;}
+
+/* ── GRID ── */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(345px,1fr));gap:1.4rem;max-width:1520px;margin:0 auto;}
+
+/* ── AREA CARD ── */
+.area-card{background:var(--card);border:1px solid var(--border);border-radius:18px;overflow:hidden;}
+.area-hdr{padding:1.1rem 1.5rem;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);}
+.area-title{font-family:'Fraunces',serif;font-size:1.08rem;font-weight:700;display:flex;align-items:center;gap:.55rem;}
+.adot{width:9px;height:9px;border-radius:50%;flex-shrink:0;}
+.acnt{font-size:0.62rem;color:var(--muted);}
+
+/* ── SUBJECT ── */
+.subj-block{border-bottom:1px solid var(--border);}
+.subj-block:last-child{border-bottom:none;}
+.subj-hdr{padding:.65rem 1.5rem;font-size:0.65rem;letter-spacing:.13em;text-transform:uppercase;
+  display:flex;align-items:center;justify-content:space-between;cursor:pointer;user-select:none;transition:background .2s;}
+.subj-hdr:hover{background:rgba(255,255,255,.025);}
+.subj-hdr .chev{transition:transform .22s;font-size:.5rem;}
+.subj-hdr.coll .chev{transform:rotate(-90deg);}
+
+/* ── TOPICS ── */
+.topics-list{padding:.15rem 0 .55rem;}
+.topics-list.hidden{display:none;}
+.topic-block{margin:0 .9rem .3rem;background:var(--card2);border:1px solid var(--border);border-radius:10px;overflow:hidden;}
+.topic-hdr{display:flex;align-items:center;gap:.55rem;padding:.48rem .75rem;cursor:pointer;transition:background .15s;}
+.topic-hdr:hover{background:rgba(255,255,255,.025);}
+.tcb{appearance:none;width:13px;height:13px;border-radius:3px;border:1.5px solid var(--border);flex-shrink:0;cursor:pointer;transition:all .15s;position:relative;}
+.tcb:checked{border-color:currentColor;background:currentColor;}
+.tcb:checked::after{content:'✓';position:absolute;top:-2px;left:1px;font-size:9px;color:var(--bg);font-weight:700;}
+.tname{font-size:0.76rem;flex:1;line-height:1.3;}
+.topic-block.done .tname{text-decoration:line-through;color:var(--muted);}
+.texp{font-size:.5rem;color:var(--muted);transition:transform .2s;flex-shrink:0;}
+.topic-block.open .texp{transform:rotate(180deg);}
+
+/* ── SUBTOPICS ── */
+.subtopics{display:none;padding:.25rem .65rem .55rem;border-top:1px solid var(--border);}
+.topic-block.open .subtopics{display:block;}
+.si{padding:.4rem 0;border-bottom:1px solid rgba(255,255,255,.035);}
+.si:last-child{border-bottom:none;}
+
+.si-row1{display:flex;align-items:flex-start;justify-content:space-between;gap:.4rem;}
+.si-left{display:flex;align-items:flex-start;gap:.42rem;flex:1;min-width:0;}
+.scb{appearance:none;width:11px;height:11px;border-radius:2px;border:1.5px solid var(--border);flex-shrink:0;margin-top:2px;cursor:pointer;transition:all .15s;position:relative;}
+.scb:checked{border-color:currentColor;background:currentColor;}
+.scb:checked::after{content:'✓';position:absolute;top:-2px;left:0;font-size:8px;color:var(--bg);font-weight:700;}
+.sname{font-size:0.69rem;color:var(--text);line-height:1.38;transition:all .15s;}
+.si.sdone .sname{text-decoration:line-through;color:var(--muted);}
+
+/* diff buttons */
+.diffs{display:flex;gap:2px;flex-shrink:0;padding-top:1px;}
+.db{width:21px;height:16px;border-radius:3px;border:1.5px solid var(--border);background:transparent;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;color:var(--muted);flex-shrink:0;}
+.db:hover{border-color:currentColor;}
+.db[data-d="F"]{color:var(--de);}
+.db[data-d="M"]{color:var(--dm);}
+.db[data-d="D"]{color:var(--dd);}
+.db[data-d="V"]{color:var(--dv);}
+.db.on{background:currentColor;}
+.db.on .dl{color:var(--bg);}
+.dl{font-size:.45rem;font-weight:700;line-height:1;pointer-events:none;}
+
+/* incidence row */
+.si-row2{display:flex;align-items:center;gap:.38rem;margin-top:.25rem;padding-left:1.2rem;}
+.inc-lbl{font-size:.54rem;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;flex-shrink:0;}
+.inc-bars{display:flex;gap:2px;align-items:flex-end;}
+.ib{width:4px;border-radius:1px;}
+.ib.b1{height:5px;}.ib.b2{height:8px;}.ib.b3{height:11px;}.ib.b4{height:14px;}
+.inc-val{font-size:.54rem;font-weight:500;letter-spacing:.04em;}
+
+.inc-B .ib{background:var(--border);}  .inc-B .ib.b1{background:var(--ib);} .inc-B .inc-val{color:var(--ib);}
+.inc-M .ib{background:var(--border);}  .inc-M .ib.b1,.inc-M .ib.b2{background:var(--im);} .inc-M .inc-val{color:var(--im);}
+.inc-A .ib{background:var(--border);}  .inc-A .ib.b1,.inc-A .ib.b2,.inc-A .ib.b3{background:var(--ia);} .inc-A .inc-val{color:var(--ia);}
+.inc-E .ib{background:var(--ie);}      .inc-E .inc-val{color:var(--ie);}
+
+/* area colors */
+.an .adot{background:var(--nat);} .an .area-title{color:var(--nat);} .an .tcb,.an .scb{color:var(--nat);} .an .subj-hdr{color:color-mix(in srgb,var(--nat) 52%,var(--muted));}
+.am .adot{background:var(--mat);} .am .area-title{color:var(--mat);} .am .tcb,.am .scb{color:var(--mat);} .am .subj-hdr{color:color-mix(in srgb,var(--mat) 52%,var(--muted));}
+.ah .adot{background:var(--hum);} .ah .area-title{color:var(--hum);} .ah .tcb,.ah .scb{color:var(--hum);} .ah .subj-hdr{color:color-mix(in srgb,var(--hum) 52%,var(--muted));}
+.al .adot{background:var(--lin);} .al .area-title{color:var(--lin);} .al .tcb,.al .scb{color:var(--lin);} .al .subj-hdr{color:color-mix(in srgb,var(--lin) 52%,var(--muted));}
+
+.reset-btn{display:block;margin:2.2rem auto 0;background:transparent;border:1px solid var(--border);color:var(--muted);
+  font-family:'DM Mono',monospace;font-size:0.68rem;padding:.48rem 1.3rem;border-radius:8px;cursor:pointer;letter-spacing:.08em;transition:all .2s;}
+.reset-btn:hover{border-color:var(--soft);color:var(--soft);}
+</style>
+</head>
+<body>
+<header>
+  <div class="header-name">Túlio</div>
+  <h1>Checklist ENEM</h1>
+  <span class="header-year">2026 · Revisado 2012–2025</span>
+  <div class="prog-wrap"><div class="prog-fill" id="pf"></div></div>
+  <p class="prog-lbl" id="pl">0 / 0 subtópicos concluídos</p>
+  <div class="legends">
+    <div class="li"><div class="ld" style="background:var(--de)"></div>Fácil</div>
+    <div class="li"><div class="ld" style="background:var(--dm)"></div>Médio</div>
+    <div class="li"><div class="ld" style="background:var(--dd)"></div>Difícil</div>
+    <div class="li"><div class="ld" style="background:var(--dv)"></div>Muito difícil</div>
+    <div class="legend-sep"></div>
+    <div class="li"><div class="ls" style="background:var(--ib)"></div>Inc. Baixa</div>
+    <div class="li"><div class="ls" style="background:var(--im)"></div>Média</div>
+    <div class="li"><div class="ls" style="background:var(--ia)"></div>Alta</div>
+    <div class="li"><div class="ls" style="background:var(--ie)"></div>Extrema</div>
+  </div>
+</header>
+
+<div class="grid" id="grid"></div>
+<button class="reset-btn" onclick="resetAll()">↺ Resetar progresso</button>
+
+<script>
+/* ─────────────────────────────────────────────────────────────────
+   INCIDÊNCIA baseada no histórico real ENEM 2012–2025
+   B=Baixa  M=Média  A=Alta  E=Extrema
+   ───────────────────────────────────────────────────────────────── */
+const D=[
+/* ═══════════════════════════════════════════════════════════
+   CIÊNCIAS DA NATUREZA
+═══════════════════════════════════════════════════════════ */
+{id:'nat',title:'Ciências da Natureza',emoji:'🔬',subs:[
+
+  {name:'Química',topics:[
+    {n:'Estrutura atômica e tabela periódica',s:[
+      {t:'Modelos atômicos (Dalton, Thomson, Rutherford, Bohr)',i:'M'},
+      {t:'Número atômico, número de massa e nêutrons',i:'M'},
+      {t:'Isótopos, isóbaros e isótonos',i:'M'},
+      {t:'Organização e períodos/grupos da tabela periódica',i:'M'},
+      {t:'Propriedades periódicas: eletronegatividade, raio, IE',i:'M'},
+      {t:'Configuração eletrônica e camadas',i:'M'},
+    ]},
+    {n:'Ligações químicas',s:[
+      {t:'Ligação iônica — formação e propriedades',i:'M'},
+      {t:'Ligação covalente (simples, dupla, tripla) e coordenada',i:'M'},
+      {t:'Ligação metálica e propriedades dos metais',i:'M'},
+      {t:'Geometria molecular (VSEPR): linear, angular, trigonal...',i:'M'},
+      {t:'Polaridade de moléculas (dipolo)',i:'M'},
+      {t:'Forças intermoleculares: van der Waals, dipolo, pontes de H',i:'E'},
+    ]},
+    {n:'Funções inorgânicas',s:[
+      {t:'Ácidos: teoria de Arrhenius e Brønsted-Lowry',i:'M'},
+      {t:'Bases e hidróxidos — nomenclatura e propriedades',i:'M'},
+      {t:'Sais — nomenclatura, formação e classificação',i:'M'},
+      {t:'Óxidos — ácidos, básicos, neutros, anfóteros, mistos',i:'M'},
+      {t:'pH e pOH — cálculo e escala',i:'E'},
+      {t:'Indicadores ácido-base',i:'M'},
+    ]},
+    {n:'Reações químicas',s:[
+      {t:'Tipos: síntese, análise, simples troca, dupla troca',i:'M'},
+      {t:'Balanceamento por inspeção (tentativa)',i:'M'},
+      {t:'Número de oxidação (NOX)',i:'A'},
+      {t:'Oxirredução: agente oxidante e redutor',i:'A'},
+      {t:'Reações de combustão e corrosão',i:'M'},
+    ]},
+    {n:'Estequiometria',s:[
+      {t:'Mol, massa molar e número de Avogadro',i:'E'},
+      {t:'Cálculos estequiométricos básicos',i:'E'},
+      {t:'Reagente limitante e em excesso',i:'A'},
+      {t:'Rendimento (% de rendimento)',i:'A'},
+      {t:'Pureza de reagentes',i:'M'},
+      {t:'Volume molar de gases (CNTP/STP)',i:'M'},
+    ]},
+    {n:'Soluções e concentrações',s:[
+      {t:'Concentração comum (g/L) e molar (mol/L)',i:'E'},
+      {t:'Título em massa e porcentagem',i:'M'},
+      {t:'Diluição de soluções (C₁V₁ = C₂V₂)',i:'M'},
+      {t:'Mistura de soluções de mesma substância',i:'M'},
+      {t:'Propriedades coligativas (ebulioscopoa, crioscopia, osmose)',i:'M'},
+    ]},
+    {n:'Termoquímica',s:[
+      {t:'Entalpia (ΔH): reações exo e endotérmicas',i:'A'},
+      {t:'Lei de Hess — cálculo de ΔH',i:'E'},
+      {t:'Entalpia de formação e combustão padrão',i:'M'},
+      {t:'Energia de ligação',i:'M'},
+      {t:'Gráficos de energia de ativação',i:'M'},
+    ]},
+    {n:'Cinética química',s:[
+      {t:'Velocidade média de reação',i:'M'},
+      {t:'Fatores que afetam a velocidade: T°, concentração, superfície, catalisador',i:'E'},
+      {t:'Teoria das colisões e energia de ativação',i:'M'},
+      {t:'Catálise (incluindo enzimática)',i:'M'},
+      {t:'Lei da velocidade e ordem de reação (noções)',i:'M'},
+    ]},
+    {n:'Equilíbrio químico',s:[
+      {t:'Conceito de equilíbrio dinâmico e Kc',i:'M'},
+      {t:'Princípio de Le Chatelier — efeito de perturbações',i:'E'},
+      {t:'Kc vs. Kp e relação entre eles',i:'B'},
+      {t:'pH de soluções salinas (hidrólise)',i:'M'},
+      {t:'Produto de solubilidade (Kps)',i:'B'},
+    ]},
+    {n:'Eletroquímica',s:[
+      {t:'Pilhas: eletrodo positivo/negativo, ddp',i:'E'},
+      {t:'Série eletroquímica (tabela de potenciais)',i:'M'},
+      {t:'Eletrólise ígnea e em solução aquosa',i:'M'},
+      {t:'Leis de Faraday (1ª e 2ª)',i:'M'},
+      {t:'Corrosão eletroquímica e proteção catódica',i:'M'},
+    ]},
+    {n:'Radioatividade',s:[
+      {t:'Radiações α, β⁻, β⁺ e γ — natureza e penetração',i:'M'},
+      {t:'Equações nucleares: balanceamento de A e Z',i:'A'},
+      {t:'Tempo de meia-vida — cálculo e gráfico',i:'E'},
+      {t:'Datação radiométrica com C-14',i:'M'},
+      {t:'Fissão nuclear e energia (usinas nucleares)',i:'M'},
+      {t:'Fusão nuclear (sol, bomba de hidrogênio)',i:'M'},
+      {t:'Aplicações médicas e industriais; riscos da radioatividade',i:'M'},
+    ]},
+    {n:'Hidrocarbonetos',s:[
+      {t:'Alcanos: nomenclatura IUPAC e propriedades',i:'M'},
+      {t:'Alcenos e alcinos: insaturações e nomenclatura',i:'M'},
+      {t:'Ciclanos e ciclenos',i:'M'},
+      {t:'Aromáticos: benzeno, tolueno, naftaleno',i:'A'},
+      {t:'Petróleo: frações, destilação e derivados',i:'E'},
+    ]},
+    {n:'Funções orgânicas',s:[
+      {t:'Álcoois e fenóis: nomenclatura e reatividade',i:'E'},
+      {t:'Aldeídos e cetonas',i:'M'},
+      {t:'Ácidos carboxílicos e derivados (cloreto, anidrido)',i:'M'},
+      {t:'Ésteres: formação e saponificação (sabões e detergentes)',i:'E'},
+      {t:'Éteres',i:'M'},
+      {t:'Aminas e amidas',i:'M'},
+      {t:'Nitrocompostos e haletos orgânicos',i:'B'},
+    ]},
+    {n:'Isomeria orgânica',s:[
+      {t:'Isomeria de cadeia, posição e função',i:'A'},
+      {t:'Metameria e tautomeria',i:'M'},
+      {t:'Isomeria geométrica (cis-trans)',i:'M'},
+      {t:'Isomeria óptica — quiralidade e enantiômeros',i:'M'},
+    ]},
+    {n:'Reações orgânicas',s:[
+      {t:'Adição eletrofílica em alcenos (halogenação, hidratação, HX)',i:'M'},
+      {t:'Substituição em alcanos (halogenação) e aromáticos',i:'M'},
+      {t:'Eliminação: desidratação de álcoois',i:'M'},
+      {t:'Esterificação, saponificação e transesterificação (biodiesel)',i:'E'},
+      {t:'Oxidação de álcoois primários/secundários',i:'M'},
+    ]},
+    {n:'Polímeros e materiais',s:[
+      {t:'Polímeros naturais: celulose, amido, proteínas, borracha',i:'M'},
+      {t:'Polímeros de adição: polietileno, PVC, poliestireno',i:'A'},
+      {t:'Polímeros de condensação: náilon, poliéster',i:'M'},
+      {t:'Reciclagem de plásticos e impacto ambiental',i:'M'},
+    ]},
+    {n:'Química ambiental e do cotidiano',s:[
+      {t:'Efeito estufa — CO₂, CH₄, vapor d\'água; aquecimento global',i:'E'},
+      {t:'Chuva ácida — SOₓ e NOₓ',i:'M'},
+      {t:'Destruição da camada de ozônio (CFC)',i:'M'},
+      {t:'Poluição da água: eutrofização, saneamento',i:'M'},
+      {t:'Combustíveis fósseis, biocombustíveis (etanol, biodiesel)',i:'E'},
+      {t:'Agrotóxicos, fertilizantes e impactos no solo',i:'M'},
+    ]},
+  ]},
+
+  {name:'Física',topics:[
+    {n:'Cinemática escalar e vetorial',s:[
+      {t:'Conceitos: posição, deslocamento, velocidade média e instantânea',i:'M'},
+      {t:'MRU — equações e gráficos (x×t, v×t)',i:'E'},
+      {t:'MRUV — equações de Torricelli e Galileu',i:'E'},
+      {t:'Queda livre e lançamento vertical (g ≈ 10 m/s²)',i:'E'},
+      {t:'Lançamento horizontal e oblíquo',i:'A'},
+      {t:'Movimento circular uniforme (MCU) — velocidade angular',i:'M'},
+    ]},
+    {n:'Dinâmica — Leis de Newton',s:[
+      {t:'1ª Lei: inércia e referencial inercial',i:'M'},
+      {t:'2ª Lei: F = ma — resultante e aceleração',i:'E'},
+      {t:'3ª Lei: par ação-reação',i:'M'},
+      {t:'Força peso, normal, tração e atrito (estático/cinético)',i:'E'},
+      {t:'Plano inclinado com e sem atrito',i:'A'},
+      {t:'Força centrípeta e aceleração centrípeta',i:'M'},
+    ]},
+    {n:'Trabalho, energia e potência',s:[
+      {t:'Trabalho de força constante: τ = F·d·cosθ',i:'M'},
+      {t:'Energia cinética e Teorema Trabalho-Energia',i:'A'},
+      {t:'Energia potencial gravitacional e elástica',i:'A'},
+      {t:'Conservação de energia mecânica',i:'E'},
+      {t:'Potência média e rendimento (%)',i:'A'},
+      {t:'Força elástica — Lei de Hooke',i:'M'},
+    ]},
+    {n:'Quantidade de movimento e impulso',s:[
+      {t:'Quantidade de movimento (momento linear): p = mv',i:'M'},
+      {t:'Impulso: I = F·Δt = Δp',i:'M'},
+      {t:'Conservação do momento linear (colisões)',i:'A'},
+      {t:'Colisão elástica (e=1), inelástica (0<e<1) e perfeitamente inelástica',i:'M'},
+    ]},
+    {n:'Gravitação universal',s:[
+      {t:'Lei de gravitação de Newton: F = G·m₁m₂/r²',i:'B'},
+      {t:'Peso × massa gravitacional vs. inercial',i:'B'},
+      {t:'Leis de Kepler (3ª lei: T² ∝ r³)',i:'B'},
+      {t:'Velocidade orbital e de escape',i:'B'},
+    ]},
+    {n:'Estática e hidrostática',s:[
+      {t:'Equilíbrio de translação e rotação (torque)',i:'M'},
+      {t:'Centro de gravidade',i:'M'},
+      {t:'Pressão: P = F/A',i:'M'},
+      {t:'Pressão hidrostática: P = ρgh',i:'A'},
+      {t:'Princípio de Pascal — prensa hidráulica',i:'M'},
+      {t:'Empuxo e Princípio de Arquimedes',i:'E'},
+    ]},
+    {n:'Termologia',s:[
+      {t:'Temperatura: escalas Celsius, Kelvin e Fahrenheit',i:'M'},
+      {t:'Dilatação linear, superficial e volumétrica',i:'M'},
+      {t:'Calor sensível: Q = m·c·ΔT',i:'E'},
+      {t:'Calor latente: mudanças de fase',i:'E'},
+      {t:'Calorimetria: equilíbrio térmico (Q cedido = Q recebido)',i:'A'},
+      {t:'Propagação do calor: condução, convecção e irradiação',i:'M'},
+    ]},
+    {n:'Termodinâmica e gases',s:[
+      {t:'Leis dos gases: Boyle (P×V), Charles (V/T), Gay-Lussac (P/T)',i:'E'},
+      {t:'Lei geral dos gases: PV/T = cte; Lei de Clapeyron: PV = nRT',i:'E'},
+      {t:'1ª Lei da Termodinâmica: ΔU = Q – τ',i:'E'},
+      {t:'Processos: isotérmico, isobárico, isocórico, adiabático',i:'M'},
+      {t:'2ª Lei da Termodinâmica e entropia',i:'M'},
+      {t:'Máquinas térmicas: rendimento η = 1 – Tf/Tq; Ciclo de Carnot',i:'M'},
+    ]},
+    {n:'Óptica geométrica',s:[
+      {t:'Reflexão: lei da reflexão, espelhos planos (imagem)',i:'M'},
+      {t:'Espelhos esféricos: côncavo e convexo; equação de Gauss',i:'A'},
+      {t:'Refração: lei de Snell-Descartes; índice de refração',i:'A'},
+      {t:'Reflexão total interna (fibra óptica)',i:'B'},
+      {t:'Lentes delgadas: convergente e divergente; equação de Gauss',i:'A'},
+      {t:'Olho humano: miopia, hipermetropia, presbiopia, astigmatismo',i:'M'},
+      {t:'Dispersão da luz: arco-íris e prismas',i:'B'},
+    ]},
+    {n:'Ondulatória e som',s:[
+      {t:'Características das ondas: amplitude, λ, f, T, v; v = λ·f',i:'M'},
+      {t:'Ondas transversais e longitudinais',i:'B'},
+      {t:'Reflexão, refração, difração e interferência de ondas',i:'B'},
+      {t:'Som: velocidade, intensidade (dB), altura (f), timbre',i:'M'},
+      {t:'Efeito Doppler',i:'M'},
+      {t:'Ressonância acústica',i:'B'},
+    ]},
+    {n:'Eletrostática',s:[
+      {t:'Cargas elétricas e lei de conservação',i:'M'},
+      {t:'Processos de eletrização: atrito, contato, indução',i:'M'},
+      {t:'Lei de Coulomb: F = k·q₁q₂/r²',i:'A'},
+      {t:'Campo elétrico: E = F/q; linhas de campo',i:'A'},
+      {t:'Potencial elétrico e diferença de potencial',i:'M'},
+      {t:'Capacitores: capacitância e energia armazenada',i:'B'},
+    ]},
+    {n:'Eletrodinâmica — circuitos',s:[
+      {t:'Corrente elétrica: i = ΔQ/Δt; corrente contínua e alternada',i:'A'},
+      {t:'Resistência e Lei de Ohm: U = R·i',i:'E'},
+      {t:'Resistividade e variação com temperatura',i:'B'},
+      {t:'Associação em série e paralelo (R e C)',i:'E'},
+      {t:'Potência elétrica: P = U·i = R·i²; efeito Joule',i:'E'},
+      {t:'Geradores (ddp, resistência interna, rendimento)',i:'M'},
+      {t:'Medição: amperímetro e voltímetro',i:'M'},
+    ]},
+    {n:'Eletromagnetismo',s:[
+      {t:'Campo magnético: direção, sentido e intensidade',i:'M'},
+      {t:'Força magnética sobre carga e condutor: F = qvB; F = BiL',i:'M'},
+      {t:'Fontes de campo: fios, espiras e solenoides (regra da mão)',i:'B'},
+      {t:'Indução eletromagnética: lei de Faraday (ε = ΔΦ/Δt)',i:'M'},
+      {t:'Lei de Lenz',i:'B'},
+      {t:'Transformadores: U₁/U₂ = N₁/N₂',i:'M'},
+      {t:'Ondas eletromagnéticas: espectro (rádio→raio γ)',i:'A'},
+    ]},
+    {n:'Física moderna e nuclear',s:[
+      {t:'Postulados da relatividade restrita (Einstein)',i:'M'},
+      {t:'Dilatação do tempo e contração do espaço',i:'B'},
+      {t:'Equivalência massa-energia: E = mc²',i:'M'},
+      {t:'Efeito fotoelétrico (Nobel 1921): E = hf',i:'E'},
+      {t:'Dualidade onda-partícula; comprimento de De Broglie',i:'B'},
+      {t:'Modelo quântico do átomo; níveis de energia',i:'B'},
+      {t:'Fissão e fusão nuclear; energia nuclear',i:'B'},
+    ]},
+  ]},
+
+  {name:'Biologia',topics:[
+    {n:'Citologia',s:[
+      {t:'Célula procariótica vs. eucariótica',i:'M'},
+      {t:'Membrana plasmática: fosfolipídios e proteínas',i:'M'},
+      {t:'Transporte celular: difusão, osmose, transporte ativo, endocitose',i:'E'},
+      {t:'Organelas e funções: mitocôndria, RE, complexo de Golgi, lisossomo',i:'A'},
+      {t:'Ribossomos, centrossomo e citoesqueleto',i:'B'},
+      {t:'Núcleo: carioteca, nucleolo, cromatina',i:'M'},
+      {t:'Cloroplastos e parede celular (célula vegetal)',i:'B'},
+    ]},
+    {n:'Divisão celular',s:[
+      {t:'Ciclo celular: G1, S (duplicação do DNA), G2, M',i:'M'},
+      {t:'Mitose: prófase, metáfase, anáfase, telófase',i:'M'},
+      {t:'Meiose I e II; crossing-over e variabilidade',i:'E'},
+      {t:'Gametogênese: espermatogênese e ovogênese',i:'M'},
+      {t:'Câncer: mutação e divisão descontrolada',i:'M'},
+    ]},
+    {n:'Metabolismo celular',s:[
+      {t:'Fotossíntese: fotofase (fotossistemas, ATP, NADPH) e fixação de CO₂',i:'E'},
+      {t:'Fatores que afetam a fotossíntese (luz, CO₂, temperatura)',i:'M'},
+      {t:'Respiração aeróbia: glicólise, ciclo de Krebs, cadeia respiratória',i:'E'},
+      {t:'Balanço energético: 36–38 ATP por glicose',i:'M'},
+      {t:'Fermentação lática (iogurte, músculo) e alcoólica (levedura)',i:'A'},
+      {t:'Quimiossíntese (bactérias nitrificantes)',i:'M'},
+    ]},
+    {n:'Histologia animal',s:[
+      {t:'Tecido epitelial de revestimento: simples, estratificado',i:'B'},
+      {t:'Tecido epitelial glandular: exócrino e endócrino',i:'B'},
+      {t:'Tecido conjuntivo: frouxo, denso, adiposo, cartilaginoso, ósseo',i:'B'},
+      {t:'Tecido sanguíneo: hemácias, leucócitos, plaquetas',i:'M'},
+      {t:'Tecido muscular: esquelético (estriado voluntário), liso, cardíaco',i:'B'},
+      {t:'Tecido nervoso: neurônio (estrutura e potencial de ação)',i:'M'},
+    ]},
+    {n:'Embriologia',s:[
+      {t:'Fecundação (interna/externa) e formação do zigoto',i:'B'},
+      {t:'Clivagem, mórula e blástula',i:'B'},
+      {t:'Gastrulação: ecto, meso e endoderme',i:'B'},
+      {t:'Classificação dos animais: número de folhetos, celoma, simetria',i:'B'},
+      {t:'Anexos embrionários: âmnio, cório, saco vitelino, placenta',i:'B'},
+    ]},
+    {n:'Fisiologia humana',s:[
+      {t:'Sistema digestório: órgãos, enzimas (amilase, lipase, pepsina) e absorção',i:'E'},
+      {t:'Sistema respiratório: mecânica ventilatória, hematose e transporte de O₂',i:'M'},
+      {t:'Sistema circulatório: câmaras cardíacas, pressão, circulação sistêmica e pulmonar',i:'E'},
+      {t:'Grupos sanguíneos ABO e fator Rh',i:'A'},
+      {t:'Sistema nervoso central (encéfalo, medula) e periférico',i:'M'},
+      {t:'Sinapses e neurotransmissores',i:'M'},
+      {t:'Sistema endócrino: hipófise, tireoide, pâncreas (insulina/glucagon), suprarrenais',i:'M'},
+      {t:'Diabetes mellitus (tipo 1 e 2)',i:'M'},
+      {t:'Sistema excretor: néfron e etapas de formação de urina',i:'M'},
+      {t:'Sistema reprodutor e ciclo menstrual (FSH, LH, estrogênio, progesterona)',i:'M'},
+      {t:'Imunidade inata e adaptativa; linfócitos B e T',i:'M'},
+      {t:'Vacinas, soros e imunidade ativa/passiva',i:'E'},
+      {t:'AIDS/HIV: mecanismo e impacto no sistema imune',i:'M'},
+    ]},
+    {n:'Genética mendeliana',s:[
+      {t:'1ª Lei de Mendel: monoibridismo, dominância completa',i:'E'},
+      {t:'2ª Lei de Mendel: diibridismo, proporções 9:3:3:1',i:'E'},
+      {t:'Dominância incompleta e codominância',i:'A'},
+      {t:'Alelos múltiplos (sistema ABO)',i:'A'},
+      {t:'Herança ligada ao sexo (daltonismo, hemofilia)',i:'E'},
+      {t:'Herança influenciada pelo sexo',i:'B'},
+      {t:'Heredogramas: leitura e interpretação',i:'E'},
+      {t:'Interação gênica (epistasia)',i:'B'},
+      {t:'Genes ligados (linkage) e mapa genético',i:'B'},
+    ]},
+    {n:'Genética molecular',s:[
+      {t:'Estrutura do DNA: dupla-hélice, nucleotídeos, bases nitrogenadas',i:'M'},
+      {t:'Replicação semiconservativa do DNA',i:'M'},
+      {t:'Transcrição: DNA → mRNA; promotor e RNA-polimerase',i:'M'},
+      {t:'Tradução: ribossomo, tRNA, códons/anticódons',i:'M'},
+      {t:'Código genético: degenerado, universal',i:'M'},
+      {t:'Tipos de mutação: puntual, deleção, inserção, cromossômica',i:'M'},
+      {t:'Regulação gênica: operons (óperon lac)',i:'M'},
+    ]},
+    {n:'Biotecnologia',s:[
+      {t:'Engenharia genética: enzimas de restrição, vetor e DNA recombinante',i:'M'},
+      {t:'Transgênicos: construção, exemplos (soja RR, milho Bt) e debates',i:'E'},
+      {t:'PCR: amplificação e aplicações (diagnóstico, forense)',i:'M'},
+      {t:'Clonagem reprodutiva (ovelha Dolly) e terapêutica',i:'B'},
+      {t:'Células-tronco embrionárias e adultas',i:'B'},
+      {t:'CRISPR-Cas9: edição genômica',i:'B'},
+    ]},
+    {n:'Evolução',s:[
+      {t:'Lamarckismo: herança de caracteres adquiridos',i:'M'},
+      {t:'Darwinismo: seleção natural e adaptação',i:'E'},
+      {t:'Neodarwinismo: síntese moderna (genética + seleção)',i:'A'},
+      {t:'Especiação alopátrica e simpátrica; isolamento reprodutivo',i:'M'},
+      {t:'Evidências da evolução: fósseis, anatomia comparada, embriologia, molecular',i:'M'},
+      {t:'Deriva genética e efeito fundador',i:'B'},
+      {t:'Seleção sexual',i:'B'},
+      {t:'Evolução humana: hominídeos e Homo sapiens',i:'M'},
+    ]},
+    {n:'Ecologia',s:[
+      {t:'Níveis de organização: indivíduo, população, comunidade, ecossistema, biosfera',i:'M'},
+      {t:'Cadeia e teia alimentar; produtores, consumidores, decompositores',i:'E'},
+      {t:'Fluxo de energia e pirâmides (número, biomassa, energia)',i:'A'},
+      {t:'Ciclo do carbono, nitrogênio e água',i:'E'},
+      {t:'Relações ecológicas: mutualismo, comensalismo, parasitismo, predatismo, competição',i:'E'},
+      {t:'Dinâmica de populações: crescimento exponencial e logístico (K)',i:'M'},
+      {t:'Sucessão ecológica primária e secundária',i:'M'},
+    ]},
+    {n:'Biomas, biodiversidade e meio ambiente',s:[
+      {t:'Biomas brasileiros: Amazônia, Cerrado, Caatinga, Mata Atlântica, Pampa, Pantanal',i:'E'},
+      {t:'Biomas mundiais: tundra, taiga, floresta temperada, savana, deserto',i:'M'},
+      {t:'Desmatamento, fragmentação de habitat e perda de biodiversidade',i:'E'},
+      {t:'Espécies invasoras e extinção em massa',i:'M'},
+      {t:'Conservação: UCs (parques, reservas), corredores ecológicos',i:'M'},
+      {t:'Saneamento básico, doenças parasitárias e saúde coletiva',i:'M'},
+    ]},
+  ]},
+
+]},
+
+/* ═══════════════════════════════════════════════════════════
+   MATEMÁTICA
+═══════════════════════════════════════════════════════════ */
+{id:'mat',title:'Matemática',emoji:'📐',subs:[
+
+  {name:'Álgebra e Funções',topics:[
+    {n:'Conjuntos, relações e funções',s:[
+      {t:'Operações: união, interseção, diferença e complementar',i:'M'},
+      {t:'Diagramas de Venn e resolução de problemas',i:'A'},
+      {t:'Relações: domínio, imagem e contradomínio',i:'M'},
+      {t:'Função injetora, sobrejetora e bijetora',i:'B'},
+      {t:'Função composta e função inversa',i:'M'},
+    ]},
+    {n:'Função afim (1º grau)',s:[
+      {t:'Forma f(x) = ax + b; coeficientes angular e linear',i:'E'},
+      {t:'Gráfico (reta): crescimento, decrescimento, posição',i:'E'},
+      {t:'Zero da função e inequação do 1º grau',i:'E'},
+      {t:'Aplicações: custo, lucro, velocidade média',i:'E'},
+    ]},
+    {n:'Função quadrática (2º grau)',s:[
+      {t:'Fórmula de Bhaskara: Δ = b²–4ac',i:'E'},
+      {t:'Vértice da parábola: xv = –b/2a',i:'E'},
+      {t:'Gráfico, concavidade e discriminante',i:'E'},
+      {t:'Máximos e mínimos — problemas de otimização',i:'E'},
+      {t:'Inequação do 2º grau',i:'M'},
+    ]},
+    {n:'Função exponencial e logarítmica',s:[
+      {t:'Função exponencial: f(x) = aˣ; gráfico e crescimento',i:'A'},
+      {t:'Equações exponenciais — base comum ou logaritmo',i:'A'},
+      {t:'Definição e propriedades do logaritmo',i:'M'},
+      {t:'Mudança de base: logₐb = ln b / ln a',i:'M'},
+      {t:'Equações logarítmicas',i:'M'},
+      {t:'Juros compostos como função exponencial',i:'E'},
+      {t:'Crescimento/decaimento exponencial (pop., radioatividade)',i:'A'},
+    ]},
+    {n:'Função modular',s:[
+      {t:'Módulo: |x| = x se x≥0, –x se x<0',i:'M'},
+      {t:'Gráfico da função modular',i:'M'},
+      {t:'Equações modulares',i:'M'},
+      {t:'Inequações modulares',i:'M'},
+    ]},
+    {n:'Progressões (PA e PG)',s:[
+      {t:'PA: termo geral aₙ = a₁ + (n–1)r; soma Sₙ',i:'E'},
+      {t:'PG: termo geral aₙ = a₁·qⁿ⁻¹; soma Sₙ',i:'M'},
+      {t:'Soma de PG infinita convergente (|q| < 1)',i:'B'},
+      {t:'Problemas contextualizados com sequências',i:'M'},
+    ]},
+    {n:'Equações e sistemas',s:[
+      {t:'Equações do 1º e 2º grau',i:'A'},
+      {t:'Sistemas lineares 2×2 — substituição e adição',i:'M'},
+      {t:'Sistemas 3×3 e determinantes (Regra de Cramer)',i:'B'},
+      {t:'Inequações e sistemas de inequações',i:'M'},
+    ]},
+    {n:'Matrizes e determinantes',s:[
+      {t:'Operações com matrizes: soma, subtração, multiplicação',i:'B'},
+      {t:'Determinante de ordem 2 e 3 (Sarrus)',i:'B'},
+      {t:'Matriz inversa e sistemas (método da matriz inversa)',i:'B'},
+    ]},
+  ]},
+
+  {name:'Geometria',topics:[
+    {n:'Geometria plana',s:[
+      {t:'Ângulos: suplementar, complementar, opostos pelo vértice',i:'M'},
+      {t:'Triângulos: soma dos ângulos, congruência (LAL, LLL, ALA)',i:'M'},
+      {t:'Semelhança de triângulos: critérios e razão de semelhança',i:'E'},
+      {t:'Quadriláteros: paralelogramos, trapézio, losango, retângulo',i:'M'},
+      {t:'Áreas: triângulo, quadrilátero, círculo, polígonos regulares',i:'E'},
+      {t:'Circunferência: comprimento, área, arcos e ângulos inscritos',i:'A'},
+      {t:'Teorema de Tales — feixes de paralelas',i:'M'},
+    ]},
+    {n:'Trigonometria',s:[
+      {t:'Razões no triângulo retângulo: seno, cosseno, tangente',i:'E'},
+      {t:'Teorema de Pitágoras: a² = b² + c²',i:'E'},
+      {t:'Ângulos notáveis: 30°, 45°, 60°',i:'E'},
+      {t:'Círculo trigonométrico: ângulos e quadrantes',i:'M'},
+      {t:'Identidades: sin²x + cos²x = 1; tan x = sin x / cos x',i:'M'},
+      {t:'Lei dos senos: a/sen A = 2R',i:'M'},
+      {t:'Lei dos cossenos: a² = b² + c² – 2bc·cos A',i:'M'},
+      {t:'Funções trigonométricas (noções de gráfico)',i:'M'},
+    ]},
+    {n:'Geometria espacial — sólidos',s:[
+      {t:'Prismas: área lateral, total e volume',i:'E'},
+      {t:'Pirâmides: área lateral, total e volume',i:'A'},
+      {t:'Cilindro: área lateral, total e volume (πr²h)',i:'E'},
+      {t:'Cone: área lateral, total e volume (πr²h/3)',i:'M'},
+      {t:'Esfera: área (4πr²) e volume (4πr³/3)',i:'E'},
+      {t:'Tronco de cone e pirâmide',i:'B'},
+      {t:'Sólidos de revolução e planificação',i:'B'},
+    ]},
+    {n:'Geometria analítica',s:[
+      {t:'Distância entre dois pontos: d = √[(Δx)²+(Δy)²]',i:'M'},
+      {t:'Ponto médio: M = ((x₁+x₂)/2, (y₁+y₂)/2)',i:'M'},
+      {t:'Equação da reta: y = ax + b; forma geral Ax+By+C=0',i:'E'},
+      {t:'Coeficiente angular; retas paralelas e perpendiculares',i:'M'},
+      {t:'Distância de ponto a reta',i:'M'},
+      {t:'Equação da circunferência: (x–a)²+(y–b)²=r²',i:'M'},
+      {t:'Posição relativa: reta×reta, ponto×circunferência, reta×circunferência',i:'M'},
+    ]},
+    {n:'Vetores',s:[
+      {t:'Representação, módulo, direção e sentido',i:'B'},
+      {t:'Operações: adição, subtração, multiplicação por escalar',i:'B'},
+      {t:'Produto escalar: u·v = |u||v|cosθ',i:'B'},
+      {t:'Aplicações em física (força, velocidade)',i:'B'},
+    ]},
+  ]},
+
+  {name:'Estatística e Probabilidade',topics:[
+    {n:'Análise combinatória',s:[
+      {t:'Princípio fundamental da contagem (PFC)',i:'E'},
+      {t:'Fatorial e suas propriedades',i:'M'},
+      {t:'Permutação simples: Pₙ = n!',i:'A'},
+      {t:'Permutação com repetição',i:'M'},
+      {t:'Arranjo simples: Aₙ,ₚ = n!/(n–p)!',i:'M'},
+      {t:'Combinação simples: Cₙ,ₚ = n!/[p!(n–p)!]',i:'E'},
+      {t:'Binômio de Newton (triângulo de Pascal)',i:'M'},
+    ]},
+    {n:'Probabilidade',s:[
+      {t:'Espaço amostral, evento e probabilidade clássica P = casos favoráveis/total',i:'E'},
+      {t:'Probabilidade de A∪B: P(A∪B) = P(A)+P(B)–P(A∩B)',i:'A'},
+      {t:'Probabilidade condicional: P(A|B) = P(A∩B)/P(B)',i:'A'},
+      {t:'Eventos independentes: P(A∩B) = P(A)·P(B)',i:'M'},
+      {t:'Distribuição binomial (noções)',i:'B'},
+    ]},
+    {n:'Estatística descritiva',s:[
+      {t:'Média aritmética simples e ponderada',i:'E'},
+      {t:'Mediana (valor central) e moda (mais frequente)',i:'E'},
+      {t:'Amplitude, desvio médio e desvio padrão',i:'M'},
+      {t:'Variância',i:'M'},
+      {t:'Leitura e interpretação de tabelas e gráficos',i:'E'},
+      {t:'Gráfico de setores, barras, histograma e box-plot',i:'E'},
+    ]},
+  ]},
+
+  {name:'Matemática Financeira',topics:[
+    {n:'Razão, proporção e porcentagem',s:[
+      {t:'Razões e proporções — grandezas proporcionais',i:'M'},
+      {t:'Regra de três simples (direta e inversa)',i:'E'},
+      {t:'Regra de três composta',i:'A'},
+      {t:'Porcentagem: cálculo de valor, taxa e base',i:'E'},
+      {t:'Aumento e desconto percentual',i:'E'},
+      {t:'Variação percentual e variação relativa',i:'E'},
+    ]},
+    {n:'Juros e aplicações financeiras',s:[
+      {t:'Juros simples: J = C·i·t; M = C·(1+it)',i:'M'},
+      {t:'Juros compostos: M = C·(1+i)ᵗ',i:'E'},
+      {t:'Taxa equivalente e proporcional',i:'M'},
+      {t:'Desconto simples (comercial e racional)',i:'M'},
+      {t:'Inflação, IPCA e poder de compra',i:'M'},
+      {t:'Amortização: noções de SAC e Price',i:'B'},
+    ]},
+  ]},
+
+]},
+
+/* ═══════════════════════════════════════════════════════════
+   CIÊNCIAS HUMANAS
+═══════════════════════════════════════════════════════════ */
+{id:'hum',title:'Ciências Humanas',emoji:'🌎',subs:[
+
+  {name:'História Geral',topics:[
+    {n:'Mundo antigo',s:[
+      {t:'Mesopotâmia, Egito e Fenícia',i:'B'},
+      {t:'Grécia Antiga: poleis, democracia ateniense, Pericles',i:'M'},
+      {t:'Guerras Médicas e Guerra do Peloponeso',i:'B'},
+      {t:'Helenismo: Alexandre e difusão da cultura grega',i:'B'},
+      {t:'Roma: República, Império, Pax Romana e queda',i:'M'},
+    ]},
+    {n:'Idade Média',s:[
+      {t:'Feudalismo: suserania, vassalagem, servidão',i:'A'},
+      {t:'Igreja Católica: poder temporal e espiritual',i:'A'},
+      {t:'Cruzadas: causas, rotas e consequências',i:'B'},
+      {t:'Islamismo: expansão árabe e legado cultural',i:'M'},
+      {t:'Bizâncio e herança greco-romana',i:'B'},
+      {t:'Crise do século XIV: peste, fome, guerras',i:'B'},
+    ]},
+    {n:'Idade Moderna',s:[
+      {t:'Renascimento: humanismo, arte e ciência',i:'M'},
+      {t:'Reforma Protestante: Lutero, Calvino, Henrique VIII',i:'A'},
+      {t:'Contrarreforma e Concílio de Trento',i:'B'},
+      {t:'Grandes Navegações: rotas e motivações',i:'E'},
+      {t:'Mercantilismo: bullionismo, protecionismo',i:'M'},
+      {t:'Absolutismo monárquico: Luís XIV',i:'M'},
+      {t:'Iluminismo: Locke, Voltaire, Montesquieu, Rousseau',i:'E'},
+      {t:'Revolução Americana (1776) e Constituição',i:'B'},
+    ]},
+    {n:'Séculos XVIII–XIX',s:[
+      {t:'Revolução Francesa: fases, Declaração dos Direitos, Napoleão',i:'E'},
+      {t:'Era Napoleônica: expansão e derrota',i:'M'},
+      {t:'1ª Revolução Industrial: Inglaterra, máquina a vapor',i:'E'},
+      {t:'2ª Revolução Industrial: eletricidade, aço, imperialismo',i:'M'},
+      {t:'Imperialismo e neocolonialismo na Ásia e África',i:'A'},
+      {t:'Conferência de Berlim (1884) e partilha da África',i:'M'},
+      {t:'Independências latino-americanas',i:'B'},
+    ]},
+    {n:'Guerras mundiais e totalitarismos',s:[
+      {t:'1ª Guerra Mundial: causas, frentes, consequências',i:'E'},
+      {t:'Revolução Russa (1917): fevereiro, outubro, Lenin e bolcheviques',i:'A'},
+      {t:'Formação da URSS e stalinismo',i:'M'},
+      {t:'Crise de 1929: Grande Depressão e New Deal',i:'M'},
+      {t:'Fascismo italiano: Mussolini, Estado corporativo',i:'M'},
+      {t:'Nazismo: Hitler, antissemitismo, Kristallnacht',i:'E'},
+      {t:'2ª Guerra Mundial: causas, teatros, Holocausto, bombas atômicas',i:'E'},
+    ]},
+    {n:'Guerra Fria e mundo pós-1945',s:[
+      {t:'Origem da Guerra Fria: Doutrina Truman, Plano Marshall',i:'E'},
+      {t:'Corrida armamentista, espacial e Crise dos Mísseis',i:'M'},
+      {t:'Guerra da Coreia, Vietnã e conflitos por procuração',i:'M'},
+      {t:'China: revolução maoísta e República Popular',i:'B'},
+      {t:'Descolonização da África e Ásia',i:'B'},
+      {t:'Queda do Muro de Berlim e fim da URSS (1989–1991)',i:'M'},
+      {t:'Nova Ordem Mundial, globalização e conflitos contemporâneos',i:'M'},
+    ]},
+  ]},
+
+  {name:'História do Brasil',topics:[
+    {n:'Período colonial',s:[
+      {t:'Povos originários: diversidade linguística e cultural',i:'M'},
+      {t:'Tratado de Tordesilhas e início da colonização',i:'M'},
+      {t:'Ciclo do pau-brasil e escambo',i:'B'},
+      {t:'Capitanias hereditárias e Governo-Geral',i:'M'},
+      {t:'Plantation: engenho de açúcar e trabalho escravo',i:'E'},
+      {t:'Tráfico negreiro e resistência: quilombos e Palmares',i:'E'},
+      {t:'Invasões holandesas (Companhia das Índias Ocidentais)',i:'B'},
+      {t:'Bandeirantes: entradas, bandeiras e apresamento',i:'B'},
+      {t:'Missões jesuíticas e catequização',i:'B'},
+    ]},
+    {n:'Mineração e crise colonial',s:[
+      {t:'Ciclo do ouro e diamantes: Vila Rica e Minas Gerais',i:'M'},
+      {t:'Pacto colonial e contrabando',i:'B'},
+      {t:'Reformas Pombalinas: expulsão dos jesuítas, reformas econômicas',i:'B'},
+      {t:'Inconfidência Mineira (1789): causas, personagens, desfecho',i:'A'},
+      {t:'Conjuração Baiana (1798)',i:'B'},
+    ]},
+    {n:'Período joanino, Independência e Primeiro Reinado',s:[
+      {t:'Vinda da Família Real (1808): abertura dos portos, reformas',i:'M'},
+      {t:'Revolução Pernambucana (1817)',i:'B'},
+      {t:'Revolução Liberal do Porto e pressão para retorno de D. João VI',i:'B'},
+      {t:'Independência (7/9/1822): contexto e proclamação',i:'E'},
+      {t:'Primeiro Reinado: Constituição de 1824, Guerra da Cisplatina, abdicação',i:'M'},
+      {t:'Período Regencial: Ato Adicional, revoltas (Cabanagem, Balaiada, Farroupilha, Sabinada, Balaio)',i:'M'},
+    ]},
+    {n:'Segundo Reinado',s:[
+      {t:'Pedro II: golpe da maioridade, estabilidade política',i:'M'},
+      {t:'Expansão cafeeira e imigração europeia',i:'M'},
+      {t:'Questão servil: Lei do Ventre Livre (1871), Lei dos Sexagenários (1885), Lei Áurea (1888)',i:'E'},
+      {t:'Guerra do Paraguai (1864–1870): causas e consequências',i:'A'},
+      {t:'Crise do Império: questões militar, religiosa e abolicionista',i:'M'},
+      {t:'Proclamação da República (15/11/1889)',i:'M'},
+    ]},
+    {n:'República Velha (1889–1930)',s:[
+      {t:'República da Espada: Deodoro e Floriano',i:'B'},
+      {t:'Constituição de 1891 e federalismo',i:'B'},
+      {t:'Política dos governadores e coronelismo',i:'M'},
+      {t:'Café com leite e alternância poder MG-SP',i:'E'},
+      {t:'Questão social e movimentos operários',i:'B'},
+      {t:'Guerra de Canudos (1896–1897) e Contestado (1912–1916)',i:'M'},
+      {t:'Revolta da Vacina (1904) e Revolta da Chibata (1910)',i:'M'},
+      {t:'Tenentismo e Coluna Prestes',i:'B'},
+      {t:'Crise de 1929, candidatura Vargas e Revolução de 1930',i:'M'},
+    ]},
+    {n:'Era Vargas (1930–1945)',s:[
+      {t:'Governo Provisório (1930–34): interventores, CLT em gestação',i:'B'},
+      {t:'Revolução Constitucionalista de 1932',i:'B'},
+      {t:'Constituição de 1934 e Aliança Nacional Libertadora (ANL)',i:'B'},
+      {t:'Estado Novo (1937–1945): constituição autoritária, DIP, censura',i:'E'},
+      {t:'Industrialização por substituição de importações; Petrobrás (1953)',i:'M'},
+      {t:'Trabalhismo e CLT (1943): sindicalismo atrelado ao Estado',i:'M'},
+    ]},
+    {n:'República Populista (1945–1964)',s:[
+      {t:'Redemocratização de 1945: queda de Vargas e Constituição de 1946',i:'B'},
+      {t:'Governo Dutra (1946–50) e 2º governo Vargas (1951–54)',i:'B'},
+      {t:'Desenvolvimentismo de JK: Plano de Metas e Brasília',i:'A'},
+      {t:'Renúncia de Jânio Quadros (1961) e governo Jango',i:'M'},
+      {t:'Reformas de Base, polarização e golpe civil-militar de 1964',i:'A'},
+    ]},
+    {n:'Ditadura Militar (1964–1985)',s:[
+      {t:'Golpe de 1964: apoio civil e internacional (EUA)',i:'M'},
+      {t:'Atos Institucionais (AI-1 ao AI-5): cassações, suspensão de direitos',i:'E'},
+      {t:'Guerrilha urbana (ALN, MR-8) e rural (Araguaia)',i:'M'},
+      {t:'Milagre econômico (1968–1973) e crise do petróleo (1973)',i:'M'},
+      {t:'Distensão (Geisel) e abertura "lenta, gradual e segura"',i:'M'},
+      {t:'Lei da Anistia (1979), fim do bipartidarismo',i:'M'},
+      {t:'Campanha Diretas Já! (1983–84) e eleição de Tancredo Neves',i:'M'},
+    ]},
+    {n:'Redemocratização e Brasil contemporâneo',s:[
+      {t:'Assembleia Constituinte e Constituição de 1988',i:'E'},
+      {t:'Collor: Plano Collor e impeachment (1992)',i:'M'},
+      {t:'Itamar e Plano Real (1994): estabilização monetária',i:'M'},
+      {t:'FHC: privatizações, reformas e crise cambial (1999)',i:'B'},
+      {t:'Lula: programas sociais (Bolsa Família), crescimento econômico',i:'M'},
+      {t:'Dilma: ajuste fiscal, Lava Jato e impeachment (2016)',i:'M'},
+    ]},
+  ]},
+
+  {name:'Geografia',topics:[
+    {n:'Cartografia e orientação',s:[
+      {t:'Projeções: cilíndrica (Mercator), cônica, azimutal, Peters',i:'M'},
+      {t:'Escala numérica e gráfica; cálculo de distâncias',i:'M'},
+      {t:'Latitude, longitude e coordenadas geográficas',i:'M'},
+      {t:'Fusos horários; hora legal e hora solar',i:'A'},
+      {t:'Sensoriamento remoto, GIS e imagens de satélite',i:'M'},
+    ]},
+    {n:'Clima e meteorologia',s:[
+      {t:'Elementos do clima: temperatura, precipitação, pressão, umidade, vento',i:'M'},
+      {t:'Fatores: latitude, altitude, maritimidade, correntes oceânicas',i:'M'},
+      {t:'Tipos climáticos mundiais: equatorial, tropical, árido, temperado, polar',i:'M'},
+      {t:'Climas brasileiros: equatorial, tropical, semiárido, subtropical',i:'E'},
+      {t:'El Niño e La Niña: impactos no Brasil',i:'M'},
+      {t:'Aquecimento global e mudanças climáticas (COP, Paris)',i:'E'},
+    ]},
+    {n:'Hidrosfera',s:[
+      {t:'Ciclo hidrológico: evaporação, precipitação, infiltração',i:'M'},
+      {t:'Bacias hidrográficas brasileiras: Amazonas, Paraná, São Francisco',i:'M'},
+      {t:'Aquífero Guarani',i:'B'},
+      {t:'Correntes oceânicas quentes e frias',i:'B'},
+      {t:'Conflitos pela água e crise hídrica',i:'M'},
+    ]},
+    {n:'Relevo, solos e vegetação',s:[
+      {t:'Agentes internos (tectonismo, vulcanismo) e externos (erosão, intemperismo)',i:'B'},
+      {t:'Formas de relevo: planalto, planície, depressão, serra',i:'M'},
+      {t:'Relevo brasileiro (IBGE): planaltos, planícies, depressões',i:'M'},
+      {t:'Tipos de solo e degradação (erosão, laterização)',i:'B'},
+      {t:'Biomas e formações vegetais do Brasil',i:'E'},
+    ]},
+    {n:'Geopolítica mundial',s:[
+      {t:'Nova Ordem Mundial pós-Guerra Fria: unipolaridade e multipolaridade',i:'M'},
+      {t:'EUA, China e a disputa hegemônica',i:'A'},
+      {t:'Oriente Médio: petróleo, conflitos e Israel-Palestina',i:'A'},
+      {t:'BRICS: Brasil, Rússia, Índia, China, África do Sul',i:'M'},
+      {t:'Blocos econômicos: UE, Mercosul, ASEAN, NAFTA/USMCA',i:'M'},
+      {t:'ONU, OMC, FMI e organismos internacionais',i:'B'},
+    ]},
+    {n:'Urbanização',s:[
+      {t:'Urbanização mundial: taxa, megacidades, megalópoles',i:'M'},
+      {t:'Urbanização brasileira: êxodo rural, metropolização',i:'E'},
+      {t:'Problemas urbanos: favelização, violência, mobilidade, poluição',i:'A'},
+      {t:'Regiões metropolitanas e hierarquia urbana no Brasil',i:'M'},
+      {t:'Planejamento urbano e cidades sustentáveis',i:'B'},
+    ]},
+    {n:'Espaço agrário e rural',s:[
+      {t:'Estrutura fundiária: latifúndio, minifúndio e Gini',i:'M'},
+      {t:'Reforma agrária: MST, conflitos e assentamentos',i:'M'},
+      {t:'Agronegócio: commodities, exportação, soja, carne',i:'A'},
+      {t:'Agricultura familiar e segurança alimentar',i:'M'},
+      {t:'Uso de agrotóxicos, transgênicos e debate ambiental',i:'M'},
+      {t:'Desmatamento: fronteira agrícola e Cerrado/Amazônia',i:'E'},
+    ]},
+    {n:'Geopolítica do Brasil e integração',s:[
+      {t:'Regiões do Brasil: Norte, Nordeste, CO, Sudeste, Sul',i:'M'},
+      {t:'Desigualdades regionais e políticas de desenvolvimento',i:'M'},
+      {t:'Amazônia: soberania, conflitos e preservação',i:'A'},
+      {t:'Brasil e Mercosul; UNASUL; relações bilaterais',i:'B'},
+      {t:'Migrações internas (nordestinos para Sudeste)',i:'M'},
+      {t:'Migrações internacionais: venezuelanos, haitianos',i:'M'},
+    ]},
+    {n:'Questões ambientais globais',s:[
+      {t:'Aquecimento global: efeito estufa e emissões de GEE',i:'E'},
+      {t:'Desmatamento tropical e perda de biodiversidade',i:'E'},
+      {t:'Desertificação: áreas de risco no Brasil (Nordeste)',i:'M'},
+      {t:'Poluição: atmosférica, hídrica, do solo',i:'M'},
+      {t:'Energias renováveis: solar, eólica, biomassa, hidrelétrica',i:'M'},
+      {t:'Acordos internacionais: Kyoto, Copenhague, Paris',i:'M'},
+    ]},
+  ]},
+
+  {name:'Filosofia',topics:[
+    {n:'Filosofia grega',s:[
+      {t:'Pré-socráticos: Tales (água), Heráclito (devir), Parmênides (ser), Demócrito (átomo)',i:'B'},
+      {t:'Sócrates: ironia e maiêutica; "sei que nada sei"',i:'M'},
+      {t:'Platão: Teoria das Formas, Alegoria da Caverna, República',i:'E'},
+      {t:'Aristóteles: lógica, ética a Nicômaco, política, metafísica',i:'M'},
+      {t:'Estoicismo (Zenão/Marco Aurélio), epicurismo e ceticismo',i:'B'},
+    ]},
+    {n:'Filosofia medieval e moderna',s:[
+      {t:'Agostinho: fé e razão; filosofia cristã',i:'B'},
+      {t:'Tomás de Aquino: escolástica e 5 vias',i:'B'},
+      {t:'Maquiavel: política realista, virtù e fortuna',i:'M'},
+      {t:'Bacon: empirismo, indução e idola',i:'B'},
+      {t:'Descartes: dúvida metódica, cogito ergo sum, dualismo',i:'M'},
+      {t:'Locke: tabula rasa, empirismo e direitos naturais',i:'M'},
+      {t:'Hume: empirismo radical, causalidade e ceticismo',i:'B'},
+      {t:'Kant: razão pura (fenômeno/nômeno), imperativo categórico',i:'M'},
+    ]},
+    {n:'Filosofia política',s:[
+      {t:'Hobbes: estado de natureza (guerra), Leviatã, contrato social autoritário',i:'E'},
+      {t:'Locke: estado de natureza pacífico, propriedade, revolução legítima',i:'E'},
+      {t:'Rousseau: vontade geral, contrato e soberania popular',i:'E'},
+      {t:'Montesquieu: separação dos três poderes',i:'A'},
+      {t:'Democracia direta e representativa; cidadania',i:'M'},
+      {t:'Hannah Arendt: banalidade do mal, esfera pública',i:'B'},
+    ]},
+    {n:'Ética',s:[
+      {t:'Ética deontológica de Kant: dever, boa vontade',i:'M'},
+      {t:'Utilitarismo: Bentham e Mill — maior felicidade',i:'M'},
+      {t:'Ética das virtudes: Aristóteles — eudaimonia',i:'M'},
+      {t:'Ética ambiental e bioética',i:'B'},
+      {t:'Direitos humanos: fundamentos filosóficos',i:'M'},
+    ]},
+    {n:'Filosofia contemporânea',s:[
+      {t:'Marx: materialismo histórico, alienação, mais-valia, luta de classes',i:'E'},
+      {t:'Nietzsche: morte de Deus, vontade de poder, eterno retorno, além-do-homem',i:'M'},
+      {t:'Existencialismo: Sartre (existência precede essência), Camus (absurdo)',i:'M'},
+      {t:'Fenomenologia: Husserl (intencionalidade), Heidegger (ser-no-mundo)',i:'B'},
+      {t:'Escola de Frankfurt: teoria crítica (Adorno, Horkheimer, Habermas)',i:'M'},
+      {t:'Foucault: poder-saber, biopoder, genealogia',i:'B'},
+    ]},
+  ]},
+
+  {name:'Sociologia',topics:[
+    {n:'Fundadores da Sociologia',s:[
+      {t:'Contexto histórico: industrialização, revoluções, positivismo',i:'M'},
+      {t:'Durkheim: fato social, coerção, solidariedade mecânica/orgânica, anomia',i:'E'},
+      {t:'Weber: ação social (tipos), dominação (legal, tradicional, carismática), burocracia',i:'A'},
+      {t:'Marx: modo de produção, infraestrutura/superestrutura, ideologia, alienação',i:'E'},
+    ]},
+    {n:'Cultura e identidade',s:[
+      {t:'Conceito de cultura: Tylor, Geertz (simbólica)',i:'M'},
+      {t:'Etnocentrismo, relativismo cultural e multiculturalismo',i:'A'},
+      {t:'Identidade social e individual',i:'M'},
+      {t:'Indústria cultural: Adorno e Horkheimer — cultura de massa',i:'M'},
+      {t:'Meios de comunicação de massa; internet e cultura digital',i:'M'},
+    ]},
+    {n:'Estratificação e desigualdade',s:[
+      {t:'Sistemas de estratificação: escravidão, castas, estamentos, classes',i:'A'},
+      {t:'Classe social em Marx (relação com meios de produção) e Weber (status, partido)',i:'M'},
+      {t:'Mobilidade social (vertical e horizontal)',i:'M'},
+      {t:'Desigualdade social no Brasil: Gini, distribuição de renda',i:'E'},
+      {t:'Racismo estrutural e institucional',i:'E'},
+      {t:'Gênero, patriarcado e feminismo',i:'E'},
+      {t:'Diversidade: LGBTQIA+, religiosa, étnica',i:'M'},
+    ]},
+    {n:'Política e movimentos sociais',s:[
+      {t:'Estado, nação e poder (Weber)',i:'M'},
+      {t:'Democracia: direta, representativa e participativa',i:'M'},
+      {t:'Movimentos sociais: conceito, exemplos (MST, feminismo, ambientalismo)',i:'E'},
+      {t:'Cidadania civil, política e social (Marshall)',i:'E'},
+      {t:'Direitos humanos no contexto brasileiro',i:'M'},
+    ]},
+    {n:'Trabalho e economia',s:[
+      {t:'Trabalho: conceito marxista, alienação e estranhamento',i:'A'},
+      {t:'Taylorismo e fordismo: organização científica',i:'A'},
+      {t:'Toyotismo e acumulação flexível',i:'A'},
+      {t:'Desemprego estrutural e precarização',i:'M'},
+      {t:'Uberização e plataformas digitais',i:'M'},
+      {t:'Terceirização e reforma trabalhista',i:'B'},
+    ]},
+  ]},
+
+]},
+
+/* ═══════════════════════════════════════════════════════════
+   LINGUAGENS
+═══════════════════════════════════════════════════════════ */
+{id:'lin',title:'Linguagens',emoji:'📖',subs:[
+
+  {name:'Língua Portuguesa',topics:[
+    {n:'Leitura e interpretação textual',s:[
+      {t:'Localização de informações explícitas e inferências',i:'E'},
+      {t:'Tema, assunto e ideia central vs. ideias secundárias',i:'E'},
+      {t:'Vozes no texto: autor, narrador, personagem, locutor',i:'M'},
+      {t:'Pressupostos, subentendidos e implícitos',i:'M'},
+      {t:'Ironia, sarcasmo e humor no texto',i:'E'},
+      {t:'Intertextualidade e interdiscursividade',i:'E'},
+    ]},
+    {n:'Gêneros e tipologia textual',s:[
+      {t:'Narração, descrição, dissertação e injunção',i:'E'},
+      {t:'Gêneros jornalísticos: notícia, reportagem, editorial, artigo de opinião',i:'A'},
+      {t:'Crônica jornalística e literária',i:'M'},
+      {t:'Publicidade e propaganda: análise semiótica',i:'E'},
+      {t:'Charge, tirinha e cartum',i:'E'},
+      {t:'Gêneros digitais: post, meme, tweet, infográfico',i:'E'},
+      {t:'Letra de música como texto',i:'M'},
+    ]},
+    {n:'Semântica e recursos expressivos',s:[
+      {t:'Polissemia, homonímia, paronímia, sinonímia, antonímia',i:'A'},
+      {t:'Denotação e conotação',i:'A'},
+      {t:'Figuras de linguagem: metáfora, metonímia, hipérbole, eufemismo, antítese, ironia, catacrese',i:'E'},
+      {t:'Funções da linguagem (Jakobson): referencial, emotiva, conativa, fática, poética, metalinguística',i:'M'},
+      {t:'Variação linguística: diatópica, diastrática, diafásica, diacrônica',i:'E'},
+      {t:'Preconceito linguístico',i:'A'},
+    ]},
+    {n:'Morfologia',s:[
+      {t:'Classes de palavras: substantivo, adjetivo, artigo, pronome, numeral',i:'M'},
+      {t:'Verbo: modos (indicativo, subjuntivo, imperativo), tempos e vozes',i:'M'},
+      {t:'Advérbio, preposição, conjunção (coord. e subord.) e interjeição',i:'M'},
+      {t:'Formação de palavras: derivação (prefixação, sufixação) e composição',i:'M'},
+      {t:'Famílias de palavras e análise morfológica',i:'M'},
+    ]},
+    {n:'Sintaxe',s:[
+      {t:'Sujeito (simples, composto, oculto, indeterminado, inexistente) e predicado',i:'M'},
+      {t:'Objeto direto, indireto e complemento nominal',i:'M'},
+      {t:'Adjunto adnominal e adjunto adverbial',i:'M'},
+      {t:'Aposto e vocativo',i:'M'},
+      {t:'Orações coordenadas: assindéticas e sindéticas',i:'M'},
+      {t:'Orações subordinadas: substantivas, adjetivas e adverbiais',i:'M'},
+      {t:'Período composto: redução de orações',i:'M'},
+    ]},
+    {n:'Gramática normativa',s:[
+      {t:'Ortografia: acordo ortográfico 2009 (hífen, j/g, s/z, x/ch)',i:'A'},
+      {t:'Acentuação: paroxítonas, oxítonas, proparoxítonas, hiato',i:'A'},
+      {t:'Crase: regras, casos obrigatórios, facultativos e proibidos',i:'M'},
+      {t:'Pontuação: vírgula, ponto e vírgula, dois-pontos, aspas, travessão',i:'M'},
+      {t:'Concordância verbal: sujeito composto, coletivo, pronomes',i:'E'},
+      {t:'Concordância nominal',i:'M'},
+      {t:'Regência verbal: reger (a quê?) — amar, precisar, assistir...',i:'M'},
+      {t:'Regência nominal',i:'M'},
+      {t:'Colocação pronominal: próclise, mesóclise, ênclise',i:'M'},
+    ]},
+    {n:'Redação ENEM',s:[
+      {t:'Proposta de redação: análise de textos motivadores',i:'E'},
+      {t:'Estrutura da dissertação-argumentativa: introdução, desenvolvimento, conclusão',i:'E'},
+      {t:'Competência 1: domínio da norma culta da língua escrita',i:'E'},
+      {t:'Competência 2: compreensão do tema e não fuga',i:'E'},
+      {t:'Competência 3: seleção e organização de argumentos',i:'E'},
+      {t:'Competência 4: coesão e coerência (conectivos)',i:'E'},
+      {t:'Competência 5: proposta de intervenção com 5 elementos',i:'E'},
+      {t:'Repertório sociocultural: filosofia, dados, exemplos históricos',i:'E'},
+    ]},
+  ]},
+
+  {name:'Literatura',topics:[
+    {n:'Literatura portuguesa medieval',s:[
+      {t:'Trovadorismo: cantiga de amor, de amigo, de escárnio e maldizer',i:'B'},
+      {t:'Humanismo: Gil Vicente e o teatro (Auto da Barca do Inferno)',i:'B'},
+      {t:'Classicismo: Luís de Camões — Os Lusíadas e sonetos',i:'M'},
+    ]},
+    {n:'Barroco e Arcadismo',s:[
+      {t:'Barroco brasileiro: Gregório de Matos (lira, sátira); Padre Antônio Vieira (sermões)',i:'M'},
+      {t:'Arcadismo: Cláudio Manuel da Costa; Tomás Antônio Gonzaga (Marília de Dirceu)',i:'M'},
+    ]},
+    {n:'Romantismo',s:[
+      {t:'Romantismo — prosa: José de Alencar (indianismo, regionalismo, urbano)',i:'M'},
+      {t:'Romantismo — poesia: Gonçalves Dias (indianista); Álvares de Azevedo (ultrarromantismo)',i:'M'},
+      {t:'Castro Alves: poesia social e abolicionismo',i:'M'},
+    ]},
+    {n:'Realismo e Naturalismo',s:[
+      {t:'Machado de Assis: Memórias Póstumas de Brás Cubas, Dom Casmurro, narrador não-confiável',i:'E'},
+      {t:'Eça de Queirós (Portugal): O Crime do Padre Amaro',i:'B'},
+      {t:'Naturalismo: Aluísio Azevedo — O Cortiço (determinismo)',i:'M'},
+    ]},
+    {n:'Parnasianismo e Simbolismo',s:[
+      {t:'Parnasianismo: Olavo Bilac (arte pela arte, forma perfeita)',i:'B'},
+      {t:'Simbolismo: Cruz e Sousa; Alphonsus de Guimaraens',i:'B'},
+    ]},
+    {n:'Modernismo brasileiro',s:[
+      {t:'Semana de Arte Moderna (1922): ruptura com o passado',i:'E'},
+      {t:'1ª fase: Oswald de Andrade (Manifesto Antropófago); Mário de Andrade (Macunaíma); Manuel Bandeira',i:'E'},
+      {t:'2ª fase: Carlos Drummond de Andrade; Cecília Meireles; Murilo Mendes',i:'E'},
+      {t:'2ª fase — prosa: Graciliano Ramos (Vidas Secas); Jorge Amado; Rachel de Queiroz',i:'E'},
+      {t:'3ª fase: João Guimarães Rosa (Grande Sertão: Veredas); Clarice Lispector',i:'A'},
+      {t:'Poesia concretista: Augusto de Campos, Haroldo de Campos',i:'B'},
+    ]},
+    {n:'Literatura contemporânea',s:[
+      {t:'Poesia marginal dos anos 70 (Leminski, Ana Cristina César)',i:'B'},
+      {t:'Prosa contemporânea: Rubem Fonseca, Luís Fernando Veríssimo',i:'B'},
+      {t:'Representatividade: Conceição Evaristo, Torquato Neto',i:'B'},
+    ]},
+  ]},
+
+  {name:'Artes',topics:[
+    {n:'História da arte',s:[
+      {t:'Arte clássica greco-romana: escultura, arquitetura, ordens',i:'M'},
+      {t:'Arte medieval: mosaicos, iluminuras, arquitetura gótica e românica',i:'M'},
+      {t:'Renascimento: perspectiva, humanismo, Leonardo, Michelangelo, Rafael',i:'A'},
+      {t:'Barroco: contraste, emoção, Caravaggio, Rubens, Bernini',i:'M'},
+    ]},
+    {n:'Arte moderna',s:[
+      {t:'Impressionismo: Monet, Renoir; captação da luz',i:'M'},
+      {t:'Pós-impressionismo: Van Gogh, Cézanne, Gauguin',i:'M'},
+      {t:'Cubismo: Picasso e Braque; fragmentação da forma',i:'M'},
+      {t:'Surrealismo: Dalí, Magritte; inconsciente',i:'M'},
+      {t:'Expressionismo: Munch (O Grito)',i:'M'},
+      {t:'Arte Pop: Andy Warhol, Roy Lichtenstein',i:'M'},
+    ]},
+    {n:'Arte brasileira',s:[
+      {t:'Arte colonial e barroca: Aleijadinho, Ataíde',i:'M'},
+      {t:'Missão Artística Francesa (1816) e Academia Imperial',i:'M'},
+      {t:'Semana de 22: Tarsila do Amaral (Abaporu, PAU-Brasil, Antropofagia)',i:'E'},
+      {t:'Arte concreta e neoconcreta: Lygia Clark, Hélio Oiticica',i:'B'},
+      {t:'Arte popular: mamulengo, cordel, artesanato regional',i:'M'},
+      {t:'Grafite urbano: Banksy (internacional), Os Gêmeos (Brasil)',i:'M'},
+    ]},
+    {n:'Linguagens artísticas',s:[
+      {t:'Cinema: planos, enquadramento, montagem, trilha sonora como linguagem',i:'M'},
+      {t:'Cinema brasileiro: Cinema Novo (Glauber Rocha), Retomada',i:'M'},
+      {t:'Teatro: gêneros (tragédia, comédia, drama), Bertolt Brecht',i:'M'},
+      {t:'Dança: expressão corporal, folclore, dança contemporânea',i:'M'},
+      {t:'Música: melodia, ritmo, harmonia, timbre; música popular brasileira',i:'M'},
+      {t:'Fotografia: composição, perspectiva, foto como documento histórico',i:'M'},
+    ]},
+  ]},
+
+  {name:'Língua Estrangeira',topics:[
+    {n:'Inglês — leitura e interpretação',s:[
+      {t:'Estratégias: skimming (visão geral) e scanning (informação específica)',i:'E'},
+      {t:'Cognatos e falsos cognatos (actually, eventually, sensible...)',i:'M'},
+      {t:'Vocabulário em contexto: dedução pelo texto',i:'E'},
+      {t:'Phrasal verbs de alta frequência (look up, give up, carry on...)',i:'A'},
+      {t:'Gêneros textuais em inglês: notícia, anúncio, artigo, tirinha',i:'E'},
+      {t:'Marcadores discursivos e coesão em inglês',i:'M'},
+    ]},
+    {n:'Espanhol — leitura e interpretação',s:[
+      {t:'Estratégias de leitura em espanhol',i:'E'},
+      {t:'Cognatos e falsos cognatos espanhol × português',i:'M'},
+      {t:'Vocabulário contextual em espanhol',i:'E'},
+      {t:'Gêneros textuais em espanhol',i:'M'},
+      {t:'Variedades do espanhol na América Latina',i:'M'},
+    ]},
+  ]},
+
+  {name:'Tecnologias e Mídias',topics:[
+    {n:'Linguagem digital',s:[
+      {t:'Hipertexto: não-linearidade e links',i:'M'},
+      {t:'Multimodalidade: texto, imagem, som e vídeo integrados',i:'A'},
+      {t:'Gêneros digitais: blog, tweet, post, story, meme, infográfico',i:'E'},
+      {t:'Fake news: verificação (fact-checking) e critérios de avaliação',i:'E'},
+      {t:'Algoritmos, bolhas de filtro e câmaras de eco',i:'M'},
+      {t:'Privacidade digital, LGPD e dados pessoais',i:'M'},
+    ]},
+    {n:'Publicidade e propaganda',s:[
+      {t:'Recursos persuasivos: apelos emocional, racional e de autoridade',i:'E'},
+      {t:'Análise semiótica de anúncios: verbal e não-verbal',i:'E'},
+      {t:'Propaganda política e desinformação',i:'A'},
+      {t:'Estereótipos de gênero, raça e classe na publicidade',i:'M'},
+      {t:'Ética na publicidade: CONAR e regulação',i:'M'},
+    ]},
+  ]},
+
+]},
+];
+
+/* ─── helpers ─── */
+const IC={'B':'inc-B','M':'inc-M','A':'inc-A','E':'inc-E'};
+const IT={'B':'Baixa','M':'Média','A':'Alta','E':'Extrema'};
+const DIFFS=[{k:'F',l:'F',tip:'Fácil'},{k:'M',l:'M',tip:'Médio'},{k:'D',l:'D',tip:'Difícil'},{k:'V',l:'MD',tip:'Muito Difícil'}];
+
+function incRow(lv){
+  return `<div class="si-row2 ${IC[lv]}">
+    <span class="inc-lbl">Incidência:</span>
+    <div class="inc-bars"><div class="ib b1"></div><div class="ib b2"></div><div class="ib b3"></div><div class="ib b4"></div></div>
+    <span class="inc-val">${IT[lv]}</span>
+  </div>`;
+}
+
+function save(){
+  const s={};
+  document.querySelectorAll('[data-sid]').forEach(el=>{
+    s[el.dataset.sid]={c:el.querySelector('.scb').checked, d:el.dataset.diff||''};
+  });
+  document.querySelectorAll('[data-tid]').forEach(el=>{
+    s['T'+el.dataset.tid]={c:el.querySelector('.tcb').checked};
+  });
+  try{localStorage.setItem('enem26',JSON.stringify(s));}catch(e){}
+}
+
+function load(){
+  let s={};
+  try{s=JSON.parse(localStorage.getItem('enem26')||'{}');}catch(e){}
+  document.querySelectorAll('[data-sid]').forEach(el=>{
+    const v=s[el.dataset.sid];
+    if(!v)return;
+    if(v.c){el.querySelector('.scb').checked=true;el.classList.add('sdone');}
+    if(v.d){el.dataset.diff=v.d;el.querySelector(`.db[data-d="${v.d}"]`)?.classList.add('on');}
+  });
+  document.querySelectorAll('[data-tid]').forEach(el=>{
+    const v=s['T'+el.dataset.tid];
+    if(v?.c){el.querySelector('.tcb').checked=true;el.classList.add('done');}
+  });
+}
+
+function prog(){
+  const all=document.querySelectorAll('.scb'),done=document.querySelectorAll('.scb:checked');
+  const p=all.length?done.length/all.length*100:0;
+  document.getElementById('pf').style.width=p+'%';
+  document.getElementById('pl').textContent=`${done.length} / ${all.length} subtópicos concluídos (${Math.round(p)}%)`;
+  D.forEach(a=>{
+    const aA=document.querySelectorAll(`.a${a.id} .scb`),aD=document.querySelectorAll(`.a${a.id} .scb:checked`);
+    const el=document.querySelector(`.a${a.id} .acnt`);
+    if(el)el.textContent=`${aD.length}/${aA.length}`;
+  });
+}
+
+function resetAll(){
+  if(!confirm('Resetar todo o progresso?'))return;
+  document.querySelectorAll('.scb,.tcb').forEach(c=>c.checked=false);
+  document.querySelectorAll('[data-sid]').forEach(el=>{el.classList.remove('sdone');el.dataset.diff='';});
+  document.querySelectorAll('[data-tid]').forEach(el=>el.classList.remove('done'));
+  document.querySelectorAll('.db').forEach(b=>b.classList.remove('on'));
+  try{localStorage.removeItem('enem26');}catch(e){}
+  prog();
+}
+
+function build(){
+  const grid=document.getElementById('grid');
+  D.forEach(area=>{
+    const card=document.createElement('div');
+    card.className=`area-card a${area.id}`;
+    let h=`<div class="area-hdr">
+      <div class="area-title"><span class="adot"></span>${area.emoji} ${area.title}</div>
+      <span class="acnt">0/0</span></div>`;
+
+    area.subs.forEach(subj=>{
+      h+=`<div class="subj-block">
+        <div class="subj-hdr" onclick="toggleSubj(this)"><span>${subj.name}</span><span class="chev">▼</span></div>
+        <div class="topics-list">`;
+
+      subj.topics.forEach((topic,ti)=>{
+        const tid=`${area.id}_${subj.name}_${ti}`.replace(/[^a-z0-9]/gi,'_');
+        h+=`<div class="topic-block" data-tid="${tid}">
+          <div class="topic-hdr" onclick="toggleTopic(this)">
+            <input type="checkbox" class="tcb" onchange="onTck(this)" onclick="event.stopPropagation()">
+            <span class="tname">${topic.n}</span>
+            <span class="texp">▼</span>
+          </div>
+          <div class="subtopics">`;
+
+        topic.s.forEach((sub,si)=>{
+          const sid=`${tid}_${si}`;
+          const dbs=DIFFS.map(d=>`<button class="db" data-d="${d.k}" onclick="setDiff(this)" title="${d.tip}"><span class="dl">${d.l}</span></button>`).join('');
+          h+=`<div class="si" data-sid="${sid}">
+            <div class="si-row1">
+              <div class="si-left">
+                <input type="checkbox" class="scb" onchange="onSck(this)">
+                <span class="sname">${sub.t}</span>
+              </div>
+              <div class="diffs">${dbs}</div>
+            </div>
+            ${incRow(sub.i)}
+          </div>`;
+        });
+        h+=`</div></div>`;
+      });
+      h+=`</div></div>`;
+    });
+    card.innerHTML=h;
+    grid.appendChild(card);
+  });
+  load();prog();
+}
+
+function toggleTopic(h){h.closest('.topic-block').classList.toggle('open');}
+function toggleSubj(h){h.classList.toggle('coll');h.nextElementSibling.classList.toggle('hidden');}
+function onTck(cb){cb.closest('.topic-block').classList.toggle('done',cb.checked);save();prog();}
+function onSck(cb){cb.closest('.si').classList.toggle('sdone',cb.checked);save();prog();}
+function setDiff(btn){
+  const item=btn.closest('.si'),was=btn.classList.contains('on');
+  item.querySelectorAll('.db').forEach(b=>b.classList.remove('on'));
+  if(!was){btn.classList.add('on');item.dataset.diff=btn.dataset.d;}
+  else item.dataset.diff='';
+  save();
+}
+
+build();
+</script>
+</body>
+</html>
